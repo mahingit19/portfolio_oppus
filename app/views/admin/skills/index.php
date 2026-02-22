@@ -1,0 +1,5 @@
+<div class="d-flex justify-content-between align-items-center mb-4"><h5 style="color:white;margin:0;">All Skills</h5><a href="<?= APP_URL ?>/admin/skills/create" class="btn-admin btn-admin-primary"><i class="fas fa-plus"></i> Add New</a></div>
+<div class="admin-card"><div class="card-body p-0"><table class="admin-table"><thead><tr><th>Name</th><th>%</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+<?php foreach ($skills as $skill): ?><tr><td><strong><?= htmlspecialchars($skill->name) ?></strong></td><td><?= $skill->percentage ?>%</td><td><?= htmlspecialchars($skill->category) ?></td><td><span class="badge-<?= $skill->status ?>"><?= ucfirst($skill->status) ?></span></td>
+<td><a href="<?= APP_URL ?>/admin/skills/edit/<?= $skill->id ?>" class="btn-action"><i class="fas fa-edit"></i></a> <a href="<?= APP_URL ?>/admin/skills/delete/<?= $skill->id ?>" class="btn-action danger" onclick="return confirm('Delete?')"><i class="fas fa-trash"></i></a></td>
+</tr><?php endforeach; ?><?php if (empty($skills)): ?><tr><td colspan="5" class="text-center py-4" style="color:var(--admin-muted);">No skills.</td></tr><?php endif; ?></tbody></table></div></div>

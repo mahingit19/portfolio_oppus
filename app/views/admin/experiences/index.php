@@ -1,0 +1,7 @@
+<div class="d-flex justify-content-between align-items-center mb-4"><h5 style="color:white;margin:0;">All Experiences</h5><a href="<?= APP_URL ?>/admin/experiences/create" class="btn-admin btn-admin-primary"><i class="fas fa-plus"></i> Add New</a></div>
+<div class="admin-card"><div class="card-body p-0"><table class="admin-table"><thead><tr><th>Title</th><th>Company</th><th>Type</th><th>Period</th><th>Actions</th></tr></thead><tbody>
+<?php foreach ($experiences as $exp): ?><tr><td><strong><?= htmlspecialchars($exp->title) ?></strong></td><td><?= htmlspecialchars($exp->company ?? '-') ?></td>
+<td><span class="badge-<?= $exp->type === 'work' ? 'active' : 'unread' ?>"><?= ucfirst($exp->type) ?></span></td>
+<td><?= $exp->start_date ? date('M Y', strtotime($exp->start_date)) : '' ?> - <?= $exp->is_current ? 'Present' : ($exp->end_date ? date('M Y', strtotime($exp->end_date)) : '') ?></td>
+<td><a href="<?= APP_URL ?>/admin/experiences/edit/<?= $exp->id ?>" class="btn-action"><i class="fas fa-edit"></i></a> <a href="<?= APP_URL ?>/admin/experiences/delete/<?= $exp->id ?>" class="btn-action danger" onclick="return confirm('Delete?')"><i class="fas fa-trash"></i></a></td>
+</tr><?php endforeach; ?><?php if (empty($experiences)): ?><tr><td colspan="5" class="text-center py-4" style="color:var(--admin-muted);">No experiences.</td></tr><?php endif; ?></tbody></table></div></div>

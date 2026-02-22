@@ -1,0 +1,6 @@
+<div class="d-flex justify-content-between align-items-center mb-4"><h5 style="color:white;margin:0;">All Testimonials</h5><a href="<?= APP_URL ?>/admin/testimonials/create" class="btn-admin btn-admin-primary"><i class="fas fa-plus"></i> Add New</a></div>
+<div class="admin-card"><div class="card-body p-0"><table class="admin-table"><thead><tr><th>Client</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+<?php foreach ($testimonials as $t): ?><tr><td><strong><?= htmlspecialchars($t->client_name) ?></strong><br><small style="color:var(--admin-muted);"><?= htmlspecialchars($t->client_position ?? '') ?></small></td>
+<td style="color:#ffc107;"><?php for ($i = 0; $i < $t->rating; $i++) echo '&#9733;'; ?></td><td><span class="badge-<?= $t->status ?>"><?= ucfirst($t->status) ?></span></td>
+<td><a href="<?= APP_URL ?>/admin/testimonials/edit/<?= $t->id ?>" class="btn-action"><i class="fas fa-edit"></i></a> <a href="<?= APP_URL ?>/admin/testimonials/delete/<?= $t->id ?>" class="btn-action danger" onclick="return confirm('Delete?')"><i class="fas fa-trash"></i></a></td>
+</tr><?php endforeach; ?><?php if (empty($testimonials)): ?><tr><td colspan="4" class="text-center py-4" style="color:var(--admin-muted);">No testimonials.</td></tr><?php endif; ?></tbody></table></div></div>

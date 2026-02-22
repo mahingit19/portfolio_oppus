@@ -1,0 +1,15 @@
+<?php $isEdit = isset($experience); ?>
+<div class="d-flex justify-content-between align-items-center mb-4"><h5 style="color:white;margin:0;"><?= $isEdit ? 'Edit' : 'Add' ?> Experience</h5><a href="<?= APP_URL ?>/admin/experiences" class="btn-admin btn-admin-outline"><i class="fas fa-arrow-left"></i> Back</a></div>
+<div class="admin-card"><div class="card-body"><form class="admin-form" method="POST" action="<?= APP_URL ?>/admin/experiences/<?= $isEdit ? 'update/' . $experience->id : 'store' ?>">
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Title *</label><input type="text" class="form-control" name="title" value="<?= htmlspecialchars($isEdit ? $experience->title : '') ?>" required></div>
+<div class="col-md-6"><label class="form-label">Company</label><input type="text" class="form-control" name="company" value="<?= htmlspecialchars($isEdit ? ($experience->company ?? '') : '') ?>"></div>
+<div class="col-md-4"><label class="form-label">Location</label><input type="text" class="form-control" name="location" value="<?= htmlspecialchars($isEdit ? ($experience->location ?? '') : '') ?>"></div>
+<div class="col-md-4"><label class="form-label">Start Date</label><input type="date" class="form-control" name="start_date" value="<?= $isEdit ? ($experience->start_date ?? '') : '' ?>"></div>
+<div class="col-md-4"><label class="form-label">End Date</label><input type="date" class="form-control" name="end_date" value="<?= $isEdit ? ($experience->end_date ?? '') : '' ?>" id="endDate"><div class="form-check mt-2"><input class="form-check-input" type="checkbox" name="is_current" id="isCurrent" <?= ($isEdit && $experience->is_current) ? 'checked' : '' ?>><label class="form-check-label" for="isCurrent">Current</label></div></div>
+<div class="col-12"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="4"><?= htmlspecialchars($isEdit ? ($experience->description ?? '') : '') ?></textarea></div>
+<div class="col-md-4"><label class="form-label">Type</label><select class="form-select" name="type"><option value="work" <?= ($isEdit && $experience->type === 'work') ? 'selected' : '' ?>>Work</option><option value="education" <?= ($isEdit && $experience->type === 'education') ? 'selected' : '' ?>>Education</option></select></div>
+<div class="col-md-4"><label class="form-label">Order</label><input type="number" class="form-control" name="sort_order" value="<?= $isEdit ? $experience->sort_order : 0 ?>"></div>
+<div class="col-md-4"><label class="form-label">Status</label><select class="form-select" name="status"><option value="active" <?= ($isEdit && $experience->status === 'active') ? 'selected' : '' ?>>Active</option><option value="inactive" <?= ($isEdit && $experience->status === 'inactive') ? 'selected' : '' ?>>Inactive</option></select></div>
+<div class="col-12 mt-4"><button type="submit" class="btn-admin btn-admin-primary"><i class="fas fa-save"></i> <?= $isEdit ? 'Update' : 'Create' ?></button></div>
+</div></form></div></div>
